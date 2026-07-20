@@ -64,7 +64,7 @@ export function Navbar() {
               </div>
             </Link>
             <Link
-              href="https://discord.com"
+              href="https://discord.gg/ZK2Pz4Nqy"
               target="_blank"
               rel="noreferrer"
             >

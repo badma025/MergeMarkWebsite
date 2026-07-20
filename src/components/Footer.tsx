@@ -21,7 +21,7 @@ export function Footer() {
             <Icons.gitHub className="h-4 w-4" />
             <span className="sr-only">GitHub</span>
           </Link>
-          <Link href="https://discord.com" target="_blank" rel="noreferrer" className="hover:text-foreground">
+          <Link href="https://discord.gg/ZK2Pz4Nqy" target="_blank" rel="noreferrer" className="hover:text-foreground">
             <Icons.discord className="h-4 w-4" />
             <span className="sr-only">Discord</span>
           </Link>
