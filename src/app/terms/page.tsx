@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import { getLatestRelease } from "@/lib/github";
 
 export const metadata: Metadata = {
   title: "Terms of Service | MergeMark",
   description: "Terms of Service for MergeMark.",
 };
 
-export default function TermsOfService() {
+export default async function TermsOfService() {
+  const release = await getLatestRelease();
+  const version = release?.tag_name || "v0.9.0";
+
   return (
     <div className="container mx-auto max-w-4xl py-12 md:py-24 px-4 md:px-8">
       <div className="prose prose-invert max-w-none">
@@ -25,7 +29,7 @@ export default function TermsOfService() {
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4">2. Beta Software</h2>
           <p className="mb-4 text-foreground/80 leading-relaxed">
-            MergeMark is currently distributed as Beta Software (e.g., version 0.9.0). This means the Software is provided "as is" and "as available," without any warranties of any kind, either express or implied.
+            MergeMark is currently distributed as Beta Software (e.g., version {version}). This means the Software is provided "as is" and "as available," without any warranties of any kind, either express or implied.
           </p>
           <p className="mb-4 text-foreground/80 leading-relaxed">
             We do not guarantee that the Software will be error-free or uninterrupted, or that any defects will be corrected. You use the Beta Software at your own risk.

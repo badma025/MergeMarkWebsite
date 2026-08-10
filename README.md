@@ -3,7 +3,7 @@
 
   **A privacy-first desktop engine that instantly transforms dense academic past papers into clean, customizable question cards.**
 
-  [![Version](https://img.shields.io/badge/version-0.9.0_Beta-blue.svg)]()
+  [![Version](https://img.shields.io/github/v/release/badma025/MergeMark?include_prereleases&label=version&color=blue)]()
   [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)]()
   [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-red.svg)]()
 </div>

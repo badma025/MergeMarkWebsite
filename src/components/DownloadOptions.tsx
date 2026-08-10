@@ -5,9 +5,17 @@ import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { Monitor, Terminal, Download } from "lucide-react";
-import { Icons } from "@/components/icons";
 
-export function DownloadOptions() {
+interface DownloadLinks {
+  winExe: string;
+  winMsi: string;
+  macDmg: string;
+  linuxDeb: string;
+  linuxAppImage: string;
+  linuxRpm: string;
+}
+
+export function DownloadOptions({ links }: { links?: DownloadLinks }) {
   const [os, setOs] = useState<"mac" | "win" | "linux" | null>(null);
 
   useEffect(() => {
@@ -16,6 +24,18 @@ export function DownloadOptions() {
     else if (userAgent.indexOf("mac") > -1) setOs("mac");
     else if (userAgent.indexOf("linux") > -1) setOs("linux");
   }, []);
+
+  // Default links fallback just in case
+  const defaultLinks: DownloadLinks = {
+    winExe: "https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_x64-setup.exe",
+    winMsi: "https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_x64_en-US.msi",
+    macDmg: "https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_universal.dmg",
+    linuxDeb: "https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_amd64.deb",
+    linuxAppImage: "https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_amd64.AppImage",
+    linuxRpm: "https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark-0.9.0-1.x86_64.rpm"
+  };
+
+  const activeLinks = links || defaultLinks;
 
   return (
     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
@@ -41,10 +61,10 @@ export function DownloadOptions() {
           </p>
         </CardContent>
         <CardFooter className="pt-0 flex-col gap-2">
-          <Link href="https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_x64-setup.exe" className={buttonVariants({ className: "w-full text-md h-12" })}>
+          <Link href={activeLinks.winExe} className={buttonVariants({ className: "w-full text-md h-12" })}>
             <Download className="mr-2 h-5 w-5" /> Download for Windows
           </Link>
-          <Link href="https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_x64_en-US.msi" className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors">
+          <Link href={activeLinks.winMsi} className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors">
             Or download the .msi installer
           </Link>
         </CardFooter>
@@ -72,7 +92,7 @@ export function DownloadOptions() {
           </p>
         </CardContent>
         <CardFooter className="pt-0">
-          <Link href="https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_universal.dmg" className={buttonVariants({ className: "w-full text-md h-12" })}>
+          <Link href={activeLinks.macDmg} className={buttonVariants({ className: "w-full text-md h-12" })}>
             <Download className="mr-2 h-5 w-5" /> Download for macOS
           </Link>
         </CardFooter>
@@ -100,14 +120,14 @@ export function DownloadOptions() {
           </p>
         </CardContent>
         <CardFooter className="pt-0 flex-col gap-2">
-          <Link href="https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_amd64.deb" className={buttonVariants({ className: "w-full text-md h-12" })}>
+          <Link href={activeLinks.linuxDeb} className={buttonVariants({ className: "w-full text-md h-12" })}>
             <Download className="mr-2 h-5 w-5" /> Download for Linux (.deb)
           </Link>
           <div className="flex gap-4">
-            <Link href="https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark_0.9.0_amd64.AppImage" className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors">
+            <Link href={activeLinks.linuxAppImage} className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors">
               .AppImage
             </Link>
-            <Link href="https://github.com/badma025/MergeMark/releases/download/v0.9.0/MergeMark-0.9.0-1.x86_64.rpm" className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors">
+            <Link href={activeLinks.linuxRpm} className="text-xs text-muted-foreground hover:text-foreground hover:underline transition-colors">
               .rpm
             </Link>
           </div>

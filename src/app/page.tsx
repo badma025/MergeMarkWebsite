@@ -2,8 +2,12 @@ import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BrainCircuit, Database, FileText, Search } from "lucide-react";
+import { getLatestRelease } from "@/lib/github";
 
-export default function Home() {
+export default async function Home() {
+  const release = await getLatestRelease();
+  const version = release?.tag_name || "v0.9.0";
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen">
       {/* Hero Section */}
@@ -18,7 +22,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 min-w-[200px] justify-center w-full">
               <Link href="/download" className={buttonVariants({ size: "lg", className: "px-8 h-12 text-md font-medium" })}>
-                Download v0.9.0 Beta
+                Download {version} Beta
               </Link>
               <Link href="https://github.com/badma025/MergeMark/" target="_blank" className={buttonVariants({ variant: "outline", size: "lg", className: "px-8 h-12 text-md font-medium" })}>
                 View on GitHub
